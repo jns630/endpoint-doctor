@@ -87,8 +87,7 @@ def evaluate_snapshot(
                 severity=severity,
                 target=disk.mount,
                 summary=(
-                    f"Disk '{disk.mount}' is {disk.used_pct:.1f}% full "
-                    f"({disk.free_gb:.1f} GB free)"
+                    f"Disk '{disk.mount}' is {disk.used_pct:.1f}% full ({disk.free_gb:.1f} GB free)"
                 ),
                 details={
                     "used_pct": disk.used_pct,
