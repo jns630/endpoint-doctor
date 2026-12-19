@@ -43,6 +43,14 @@ jobs:
       - name: Build package
         run: uv build
 
+      - name: Upload built package artifacts
+        if: runner.os == 'Linux' && matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: endpoint-doctor-dist
+          path: dist/*
+          if-no-files-found: error
+
       - name: Smoke test CLI with fixture
         run: |
           uv run epdiag scan --from-file tests/fixtures/linux_sample.json --db ci_test.db --json
