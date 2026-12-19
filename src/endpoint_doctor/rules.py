@@ -86,7 +86,10 @@ def evaluate_snapshot(
                 rule_id="DISK_HIGH_USAGE",
                 severity=severity,
                 target=disk.mount,
-                summary=f"Disk '{disk.mount}' is {disk.used_pct:.1f}% full ({disk.free_gb:.1f} GB free)",
+                summary=(
+                    f"Disk '{disk.mount}' is {disk.used_pct:.1f}% full "
+                    f"({disk.free_gb:.1f} GB free)"
+                ),
                 details={
                     "used_pct": disk.used_pct,
                     "total_gb": disk.total_gb,
