@@ -1,0 +1,37 @@
+{
+  "hostname": "APP-WIN-02",
+  "os_family": "windows",
+  "collected_at": "2026-12-19T12:05:00Z",
+  "services": [
+    { "name": "Spooler", "status": "stopped", "critical": true },
+    { "name": "WinDefend", "status": "running", "critical": true }
+  ],
+  "disks": [
+    { "mount": "C:\\", "used_pct": 96.2, "total_gb": 256.0, "free_gb": 9.7 }
+  ],
+  "network": [
+    { "target": "1.1.1.1", "reachable": true, "latency_ms": 18.4, "error": null }
+  ],
+  "tls": [
+    {
+      "host": "intranet.local",
+      "port": 443,
+      "ok": true,
+      "days_remaining": 2,
+      "expires_at": "2026-12-21T12:05:00+00:00",
+      "error": null
+    }
+  ],
+  "events": {
+    "error_count_24h": 5,
+    "critical_count_24h": 0,
+    "top_sources": ["Service Control Manager"]
+  },
+  "patch_state": {
+    "pending_updates": 2,
+    "reboot_required": false,
+    "driver_errors": ["USB Serial Device (COM4)"],
+    "os_version": "Microsoft Windows 11 Pro (10.0.26100)",
+    "last_patch_date": "2026-12-10"
+  }
+}

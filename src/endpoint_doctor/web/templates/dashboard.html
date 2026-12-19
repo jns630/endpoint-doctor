@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Endpoint Doctor Dashboard</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #656d76;
+      --border: #d0d7de;
+      --crit: #cf222e;
+      --warn: #9a6700;
+      --info: #0969da;
+      --ok: #1a7f37;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --card: #161b22;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --crit: #f85149;
+        --warn: #d29922;
+        --info: #58a6ff;
+        --ok: #3fb950;
+      }
+    }
+    body {
+      margin: 0;
+      padding: 2rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    main { max-width: 1100px; margin: 0 auto; }
+    header { margin-bottom: 1.5rem; }
+    header h1 { margin: 0 0 .25rem; font-size: 1.6rem; }
+    header p { margin: 0; color: var(--muted); font-size: .95rem; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      overflow-x: auto;
+    }
+    h2 { margin: 0 0 .75rem; font-size: 1.1rem; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    a { color: var(--info); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .badge {
+      display: inline-block;
+      padding: .15rem .45rem;
+      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      border: 1px solid currentColor;
+    }
+    .critical, .failed { color: var(--crit); }
+    .warning, .planned { color: var(--warn); }
+    .info, .skipped { color: var(--info); }
+    .ok { color: var(--ok); }
+    .empty { color: var(--muted); font-style: italic; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Endpoint Doctor</h1>
+      <p>Read-only diagnostics overview, recent findings, and remediation audit trail.</p>
+    </header>
+
+    <section>
+      <h2>Latest Host Snapshots</h2>
+      {% if hosts %}
+      <table>
+        <thead>
+          <tr>
+            <th>Hostname</th>
+            <th>OS</th>
+            <th>Collected (UTC)</th>
+            <th>Critical</th>
+            <th>Warning</th>
+            <th>Info</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for h in hosts %}
+          <tr>
+            <td><a href="{{ url_for('host_detail', hostname=h.hostname) }}">{{ h.hostname }}</a></td>
+            <td>{{ h.os_family }}</td>
+            <td>{{ h.collected_at }}</td>
+            <td class="critical">{{ h.critical_count or 0 }}</td>
+            <td class="warning">{{ h.warning_count or 0 }}</td>
+            <td class="info">{{ h.info_count or 0 }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="empty">No snapshots recorded yet. Run <code>epdiag scan</code> to collect data.</p>
+      {% endif %}
+    </section>
+
+    <section>
+      <h2>Recent Findings</h2>
+      {% if findings %}
+      <table>
+        <thead>
+          <tr>
+            <th>Host</th>
+            <th>Severity</th>
+            <th>Rule</th>
+            <th>Target</th>
+            <th>Summary</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for f in findings %}
+          <tr>
+            <td><a href="{{ url_for('host_detail', hostname=f.hostname) }}">{{ f.hostname }}</a></td>
+            <td><span class="badge {{ f.severity }}">{{ f.severity }}</span></td>
+            <td><code>{{ f.rule_id }}</code></td>
+            <td>{{ f.target }}</td>
+            <td>{{ f.summary }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="empty">No findings logged.</p>
+      {% endif %}
+    </section>
+
+    <section>
+      <h2>Remediation Audit Log</h2>
+      {% if remediations %}
+      <table>
+        <thead>
+          <tr>
+            <th>Executed (UTC)</th>
+            <th>Rule</th>
+            <th>Target</th>
+            <th>Mode</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in remediations %}
+          <tr>
+            <td>{{ r.executed_at }}</td>
+            <td><code>{{ r.rule_id }}</code></td>
+            <td>{{ r.target }}</td>
+            <td>{{ r.mode }}</td>
+            <td><span class="badge {{ r.status }}">{{ r.status }}</span></td>
+            <td><code>{{ r.action }}</code></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="empty">No remediation records logged yet.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

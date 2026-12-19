@@ -1,0 +1,38 @@
+{
+  "hostname": "web-01.lab",
+  "os_family": "linux",
+  "collected_at": "2026-12-19T12:00:00Z",
+  "services": [
+    { "name": "sshd", "status": "running", "critical": true },
+    { "name": "cron", "status": "failed", "critical": true }
+  ],
+  "disks": [
+    { "mount": "/", "used_pct": 88.5, "total_gb": 100.0, "free_gb": 11.5 },
+    { "mount": "/data", "used_pct": 42.0, "total_gb": 500.0, "free_gb": 290.0 }
+  ],
+  "network": [
+    { "target": "api.internal", "reachable": false, "latency_ms": null, "error": "timeout" }
+  ],
+  "tls": [
+    {
+      "host": "portal.lab",
+      "port": 443,
+      "ok": true,
+      "days_remaining": 10,
+      "expires_at": "2026-12-29T12:00:00+00:00",
+      "error": null
+    }
+  ],
+  "events": {
+    "error_count_24h": 24,
+    "critical_count_24h": 1,
+    "top_sources": ["systemd", "sshd"]
+  },
+  "patch_state": {
+    "pending_updates": 7,
+    "reboot_required": true,
+    "driver_errors": [],
+    "os_version": "Ubuntu 24.04 LTS (6.8.0)",
+    "last_patch_date": "2026-12-01"
+  }
+}

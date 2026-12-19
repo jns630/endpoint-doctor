@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ hostname }} — Endpoint Doctor</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 2rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.45;
+      max-width: 960px;
+      margin-inline: auto;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: .75rem; font-size: .9rem; }
+    th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #d0d7de; }
+    section { margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+  <p><a href="{{ url_for('dashboard') }}">&larr; Back to dashboard</a></p>
+  <h1>Host: {{ hostname }}</h1>
+
+  <section>
+    <h2>Latest Snapshot Findings</h2>
+    {% if findings %}
+    <table>
+      <thead>
+        <tr><th>Severity</th><th>Rule</th><th>Target</th><th>Summary</th></tr>
+      </thead>
+      <tbody>
+        {% for f in findings %}
+        <tr>
+          <td>{{ f.severity }}</td>
+          <td><code>{{ f.rule_id }}</code></td>
+          <td>{{ f.target }}</td>
+          <td>{{ f.summary }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>No findings on the latest snapshot.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Snapshot History</h2>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Collected (UTC)</th><th>OS</th><th>Findings</th></tr>
+      </thead>
+      <tbody>
+        {% for row in history %}
+        <tr>
+          <td>#{{ row.id }}</td>
+          <td>{{ row.collected_at }}</td>
+          <td>{{ row.os_family }}</td>
+          <td>{{ row.total_findings }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</body>
+</html>
